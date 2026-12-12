@@ -1,0 +1,46 @@
+{
+  "id": "E15",
+  "category": "unreadable",
+  "email": {
+    "message_id": "<e15@mail.example>",
+    "from": "orders@narmadaelec.example",
+    "subject": "PO scan",
+    "body": "PO attached (scanned).",
+    "attachments": [
+      {
+        "filename": "scan_0042.jpg",
+        "text": ""
+      }
+    ],
+    "received_at": "2026-12-12T09:30:00+05:30"
+  },
+  "script": [
+    {
+      "content": [
+        {
+          "type": "tool_use",
+          "name": "find_customer",
+          "input": {
+            "email_domain": "narmadaelec.example"
+          }
+        }
+      ]
+    },
+    {
+      "content": [
+        {
+          "type": "tool_use",
+          "name": "escalate_to_human",
+          "input": {
+            "category": "unreadable_attachment",
+            "reason": "The PO is only in a scanned attachment that could not be read."
+          }
+        }
+      ]
+    }
+  ],
+  "expected": {
+    "outcome": "escalated",
+    "category": "unreadable_attachment"
+  }
+}

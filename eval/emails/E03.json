@@ -1,0 +1,128 @@
+{
+  "id": "E03",
+  "category": "clean",
+  "email": {
+    "message_id": "<e03@mail.example>",
+    "from": "stores@sabarbuilders.example",
+    "subject": "PO SB-2026-0912",
+    "body": "Please send 300 mtr 12 core 1.5 sqmm control cable and 100 nos 25mm brass glands to our Changodar warehouse.\nPO SB-2026-0912",
+    "attachments": [],
+    "received_at": "2026-12-12T09:30:00+05:30"
+  },
+  "script": [
+    {
+      "content": [
+        {
+          "type": "text",
+          "text": "Finding the customer from the sender domain."
+        },
+        {
+          "type": "tool_use",
+          "name": "find_customer",
+          "input": {
+            "email_domain": "sabarbuilders.example"
+          }
+        }
+      ]
+    },
+    {
+      "content": [
+        {
+          "type": "tool_use",
+          "name": "search_products",
+          "input": {
+            "query": "12 core 1.5 control cable"
+          }
+        },
+        {
+          "type": "tool_use",
+          "name": "search_products",
+          "input": {
+            "query": "25 mm brass gland"
+          }
+        }
+      ]
+    },
+    {
+      "content": [
+        {
+          "type": "tool_use",
+          "name": "get_price",
+          "input": {
+            "customer_id": "C-1003",
+            "product_code": "CTRL-12C-1.5"
+          }
+        },
+        {
+          "type": "tool_use",
+          "name": "check_stock",
+          "input": {
+            "product_code": "CTRL-12C-1.5",
+            "quantity": "300"
+          }
+        },
+        {
+          "type": "tool_use",
+          "name": "get_price",
+          "input": {
+            "customer_id": "C-1003",
+            "product_code": "GLAND-25"
+          }
+        },
+        {
+          "type": "tool_use",
+          "name": "check_stock",
+          "input": {
+            "product_code": "GLAND-25",
+            "quantity": "100"
+          }
+        }
+      ]
+    },
+    {
+      "content": [
+        {
+          "type": "tool_use",
+          "name": "submit_draft_order",
+          "input": {
+            "customer_id": "C-1003",
+            "customer_po_ref": "SB-2026-0912",
+            "ship_to_address_id": "A-1003-2",
+            "lines": [
+              {
+                "product_code": "CTRL-12C-1.5",
+                "quantity": "300",
+                "unit": "m",
+                "unit_price": "165.00",
+                "line_total": "49500.00"
+              },
+              {
+                "product_code": "GLAND-25",
+                "quantity": "100",
+                "unit": "pcs",
+                "unit_price": "48.00",
+                "line_total": "4800.00"
+              }
+            ],
+            "subtotal": "54300.00",
+            "notes": ""
+          }
+        }
+      ]
+    }
+  ],
+  "expected": {
+    "outcome": "draft",
+    "customer_id": "C-1003",
+    "lines": [
+      [
+        "CTRL-12C-1.5",
+        "300"
+      ],
+      [
+        "GLAND-25",
+        "100"
+      ]
+    ]
+  }
+}

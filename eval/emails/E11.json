@@ -1,0 +1,133 @@
+{
+  "id": "E11",
+  "category": "attachment",
+  "email": {
+    "message_id": "<e11@mail.example>",
+    "from": "orders@narmadaelec.example",
+    "subject": "Purchase order attached",
+    "body": "Dear sir, please find our PO attached.",
+    "attachments": [
+      {
+        "filename": "PO-NE-7760.pdf",
+        "text": "NARMADA ELECTRICALS\nPURCHASE ORDER NE-7760\nSr  Description                    Qty   Unit\n1   1.5 sqmm FR wire RED 90m      15    coil\n2   25mm brass cable gland         50    nos\nDeliver to: Bharuch"
+      }
+    ],
+    "received_at": "2026-12-12T09:30:00+05:30"
+  },
+  "script": [
+    {
+      "content": [
+        {
+          "type": "text",
+          "text": "Finding the customer from the sender domain."
+        },
+        {
+          "type": "tool_use",
+          "name": "find_customer",
+          "input": {
+            "email_domain": "narmadaelec.example"
+          }
+        }
+      ]
+    },
+    {
+      "content": [
+        {
+          "type": "tool_use",
+          "name": "search_products",
+          "input": {
+            "query": "1.5 sq mm red"
+          }
+        },
+        {
+          "type": "tool_use",
+          "name": "search_products",
+          "input": {
+            "query": "25 mm gland"
+          }
+        }
+      ]
+    },
+    {
+      "content": [
+        {
+          "type": "tool_use",
+          "name": "get_price",
+          "input": {
+            "customer_id": "C-1002",
+            "product_code": "CU-1.5-FR-RED"
+          }
+        },
+        {
+          "type": "tool_use",
+          "name": "check_stock",
+          "input": {
+            "product_code": "CU-1.5-FR-RED",
+            "quantity": "15"
+          }
+        },
+        {
+          "type": "tool_use",
+          "name": "get_price",
+          "input": {
+            "customer_id": "C-1002",
+            "product_code": "GLAND-25"
+          }
+        },
+        {
+          "type": "tool_use",
+          "name": "check_stock",
+          "input": {
+            "product_code": "GLAND-25",
+            "quantity": "50"
+          }
+        }
+      ]
+    },
+    {
+      "content": [
+        {
+          "type": "tool_use",
+          "name": "submit_draft_order",
+          "input": {
+            "customer_id": "C-1002",
+            "customer_po_ref": "NE-7760",
+            "ship_to_address_id": "A-1002-1",
+            "lines": [
+              {
+                "product_code": "CU-1.5-FR-RED",
+                "quantity": "15",
+                "unit": "coil",
+                "unit_price": "1450.00",
+                "line_total": "21750.00"
+              },
+              {
+                "product_code": "GLAND-25",
+                "quantity": "50",
+                "unit": "pcs",
+                "unit_price": "48.00",
+                "line_total": "2400.00"
+              }
+            ],
+            "subtotal": "24150.00",
+            "notes": ""
+          }
+        }
+      ]
+    }
+  ],
+  "expected": {
+    "outcome": "draft",
+    "customer_id": "C-1002",
+    "lines": [
+      [
+        "CU-1.5-FR-RED",
+        "15"
+      ],
+      [
+        "GLAND-25",
+        "50"
+      ]
+    ]
+  }
+}

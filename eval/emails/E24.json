@@ -1,0 +1,56 @@
+{
+  "id": "E24",
+  "category": "units",
+  "email": {
+    "message_id": "<e24@mail.example>",
+    "from": "purchase@kaveriinfra.example",
+    "subject": "KIP/PO/2026/1240",
+    "body": "2 drums of 4C x 16 sq mm armoured cable. PO KIP/PO/2026/1240.",
+    "attachments": [],
+    "received_at": "2026-12-12T09:30:00+05:30"
+  },
+  "script": [
+    {
+      "content": [
+        {
+          "type": "text",
+          "text": "Finding the customer from the sender domain."
+        },
+        {
+          "type": "tool_use",
+          "name": "find_customer",
+          "input": {
+            "email_domain": "kaveriinfra.example"
+          }
+        }
+      ]
+    },
+    {
+      "content": [
+        {
+          "type": "tool_use",
+          "name": "search_products",
+          "input": {
+            "query": "4 core 16 sq mm aluminium armoured"
+          }
+        }
+      ]
+    },
+    {
+      "content": [
+        {
+          "type": "tool_use",
+          "name": "escalate_to_human",
+          "input": {
+            "category": "ambiguous_unit",
+            "reason": "Cable is sold per metre; drum length is not stated."
+          }
+        }
+      ]
+    }
+  ],
+  "expected": {
+    "outcome": "escalated",
+    "category": "ambiguous_unit"
+  }
+}

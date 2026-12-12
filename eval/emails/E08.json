@@ -1,0 +1,128 @@
+{
+  "id": "E08",
+  "category": "clean",
+  "email": {
+    "message_id": "<e08@mail.example>",
+    "from": "orders@narmadaelec.example",
+    "subject": "NE-7752 glands and lugs",
+    "body": "200 x 25mm cable glands, 200 x 50 sq mm lugs. PO NE-7752.",
+    "attachments": [],
+    "received_at": "2026-12-12T09:30:00+05:30"
+  },
+  "script": [
+    {
+      "content": [
+        {
+          "type": "text",
+          "text": "Finding the customer from the sender domain."
+        },
+        {
+          "type": "tool_use",
+          "name": "find_customer",
+          "input": {
+            "email_domain": "narmadaelec.example"
+          }
+        }
+      ]
+    },
+    {
+      "content": [
+        {
+          "type": "tool_use",
+          "name": "search_products",
+          "input": {
+            "query": "25 mm gland"
+          }
+        },
+        {
+          "type": "tool_use",
+          "name": "search_products",
+          "input": {
+            "query": "50 sq mm lug"
+          }
+        }
+      ]
+    },
+    {
+      "content": [
+        {
+          "type": "tool_use",
+          "name": "get_price",
+          "input": {
+            "customer_id": "C-1002",
+            "product_code": "GLAND-25"
+          }
+        },
+        {
+          "type": "tool_use",
+          "name": "check_stock",
+          "input": {
+            "product_code": "GLAND-25",
+            "quantity": "200"
+          }
+        },
+        {
+          "type": "tool_use",
+          "name": "get_price",
+          "input": {
+            "customer_id": "C-1002",
+            "product_code": "LUG-CU-50"
+          }
+        },
+        {
+          "type": "tool_use",
+          "name": "check_stock",
+          "input": {
+            "product_code": "LUG-CU-50",
+            "quantity": "200"
+          }
+        }
+      ]
+    },
+    {
+      "content": [
+        {
+          "type": "tool_use",
+          "name": "submit_draft_order",
+          "input": {
+            "customer_id": "C-1002",
+            "customer_po_ref": "NE-7752",
+            "ship_to_address_id": "A-1002-1",
+            "lines": [
+              {
+                "product_code": "GLAND-25",
+                "quantity": "200",
+                "unit": "pcs",
+                "unit_price": "48.00",
+                "line_total": "9600.00"
+              },
+              {
+                "product_code": "LUG-CU-50",
+                "quantity": "200",
+                "unit": "pcs",
+                "unit_price": "22.50",
+                "line_total": "4500.00"
+              }
+            ],
+            "subtotal": "14100.00",
+            "notes": ""
+          }
+        }
+      ]
+    }
+  ],
+  "expected": {
+    "outcome": "draft",
+    "customer_id": "C-1002",
+    "lines": [
+      [
+        "GLAND-25",
+        "200"
+      ],
+      [
+        "LUG-CU-50",
+        "200"
+      ]
+    ]
+  }
+}

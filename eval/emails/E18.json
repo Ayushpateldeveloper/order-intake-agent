@@ -1,0 +1,41 @@
+{
+  "id": "E18",
+  "category": "missing_quantity",
+  "email": {
+    "message_id": "<e18@mail.example>",
+    "from": "purchase@kaveriinfra.example",
+    "subject": "Order",
+    "body": "Need 4C x 25 armoured cable for the Sanand feeder. PO KIP/PO/2026/1230.",
+    "attachments": [],
+    "received_at": "2026-12-12T09:30:00+05:30"
+  },
+  "script": [
+    {
+      "content": [
+        {
+          "type": "tool_use",
+          "name": "find_customer",
+          "input": {
+            "email_domain": "kaveriinfra.example"
+          }
+        }
+      ]
+    },
+    {
+      "content": [
+        {
+          "type": "tool_use",
+          "name": "escalate_to_human",
+          "input": {
+            "category": "missing_quantity",
+            "reason": "At least one item has no quantity; asking the customer is needed."
+          }
+        }
+      ]
+    }
+  ],
+  "expected": {
+    "outcome": "escalated",
+    "category": "missing_quantity"
+  }
+}

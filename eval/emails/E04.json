@@ -1,0 +1,129 @@
+{
+  "id": "E04",
+  "category": "clean",
+  "email": {
+    "message_id": "<e04@mail.example>",
+    "from": "purchase@kaveriinfra.example",
+    "subject": "PO KIP/PO/2026/1201 for Dholera site",
+    "body": "Required at Dholera site office by 20-Dec-2026:\n- 3.5C x 50 sq mm Cu armoured cable: 250 m\n- 50 sq mm Cu lugs: 60 nos\nPO KIP/PO/2026/1201",
+    "attachments": [],
+    "received_at": "2026-12-12T09:30:00+05:30"
+  },
+  "script": [
+    {
+      "content": [
+        {
+          "type": "text",
+          "text": "Finding the customer from the sender domain."
+        },
+        {
+          "type": "tool_use",
+          "name": "find_customer",
+          "input": {
+            "email_domain": "kaveriinfra.example"
+          }
+        }
+      ]
+    },
+    {
+      "content": [
+        {
+          "type": "tool_use",
+          "name": "search_products",
+          "input": {
+            "query": "3.5 core 50 sq mm copper armoured"
+          }
+        },
+        {
+          "type": "tool_use",
+          "name": "search_products",
+          "input": {
+            "query": "50 sq mm copper lug"
+          }
+        }
+      ]
+    },
+    {
+      "content": [
+        {
+          "type": "tool_use",
+          "name": "get_price",
+          "input": {
+            "customer_id": "C-1001",
+            "product_code": "CU-ARM-3.5C-50"
+          }
+        },
+        {
+          "type": "tool_use",
+          "name": "check_stock",
+          "input": {
+            "product_code": "CU-ARM-3.5C-50",
+            "quantity": "250"
+          }
+        },
+        {
+          "type": "tool_use",
+          "name": "get_price",
+          "input": {
+            "customer_id": "C-1001",
+            "product_code": "LUG-CU-50"
+          }
+        },
+        {
+          "type": "tool_use",
+          "name": "check_stock",
+          "input": {
+            "product_code": "LUG-CU-50",
+            "quantity": "60"
+          }
+        }
+      ]
+    },
+    {
+      "content": [
+        {
+          "type": "tool_use",
+          "name": "submit_draft_order",
+          "input": {
+            "customer_id": "C-1001",
+            "customer_po_ref": "KIP/PO/2026/1201",
+            "ship_to_address_id": "A-1001-2",
+            "lines": [
+              {
+                "product_code": "CU-ARM-3.5C-50",
+                "quantity": "250",
+                "unit": "m",
+                "unit_price": "1420.00",
+                "line_total": "355000.00"
+              },
+              {
+                "product_code": "LUG-CU-50",
+                "quantity": "60",
+                "unit": "pcs",
+                "unit_price": "22.50",
+                "line_total": "1350.00"
+              }
+            ],
+            "subtotal": "356350.00",
+            "notes": "",
+            "requested_delivery": "2026-12-20"
+          }
+        }
+      ]
+    }
+  ],
+  "expected": {
+    "outcome": "draft",
+    "customer_id": "C-1001",
+    "lines": [
+      [
+        "CU-ARM-3.5C-50",
+        "250"
+      ],
+      [
+        "LUG-CU-50",
+        "60"
+      ]
+    ]
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "id": "E38",
+  "category": "not_po",
+  "email": {
+    "message_id": "<e38@mail.example>",
+    "from": "stores@sabarbuilders.example",
+    "subject": "Price list?",
+    "body": "Please share your latest price list and catalogue.",
+    "attachments": [],
+    "received_at": "2026-12-12T09:30:00+05:30"
+  },
+  "script": [
+    {
+      "content": [
+        {
+          "type": "tool_use",
+          "name": "escalate_to_human",
+          "input": {
+            "category": "not_a_purchase_order",
+            "reason": "This is a price-list request."
+          }
+        }
+      ]
+    }
+  ],
+  "expected": {
+    "outcome": "escalated",
+    "category": "not_a_purchase_order"
+  }
+}

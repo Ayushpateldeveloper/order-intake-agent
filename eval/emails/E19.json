@@ -1,0 +1,41 @@
+{
+  "id": "E19",
+  "category": "missing_quantity",
+  "email": {
+    "message_id": "<e19@mail.example>",
+    "from": "stores@sabarbuilders.example",
+    "subject": "Order",
+    "body": "PO SB-2026-0960: 100 m control cable 12 core, plus lugs as required.",
+    "attachments": [],
+    "received_at": "2026-12-12T09:30:00+05:30"
+  },
+  "script": [
+    {
+      "content": [
+        {
+          "type": "tool_use",
+          "name": "find_customer",
+          "input": {
+            "email_domain": "sabarbuilders.example"
+          }
+        }
+      ]
+    },
+    {
+      "content": [
+        {
+          "type": "tool_use",
+          "name": "escalate_to_human",
+          "input": {
+            "category": "missing_quantity",
+            "reason": "At least one item has no quantity; asking the customer is needed."
+          }
+        }
+      ]
+    }
+  ],
+  "expected": {
+    "outcome": "escalated",
+    "category": "missing_quantity"
+  }
+}

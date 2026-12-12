@@ -1,0 +1,52 @@
+{
+  "id": "E20",
+  "category": "unknown_product",
+  "email": {
+    "message_id": "<e20@mail.example>",
+    "from": "orders@narmadaelec.example",
+    "subject": "NE-7771",
+    "body": "10 coils of 6 sq mm copper FR wire. PO NE-7771.",
+    "attachments": [],
+    "received_at": "2026-12-12T09:30:00+05:30"
+  },
+  "script": [
+    {
+      "content": [
+        {
+          "type": "tool_use",
+          "name": "find_customer",
+          "input": {
+            "email_domain": "narmadaelec.example"
+          }
+        }
+      ]
+    },
+    {
+      "content": [
+        {
+          "type": "tool_use",
+          "name": "search_products",
+          "input": {
+            "query": "6 sq mm copper FR wire"
+          }
+        }
+      ]
+    },
+    {
+      "content": [
+        {
+          "type": "tool_use",
+          "name": "escalate_to_human",
+          "input": {
+            "category": "unknown_product",
+            "reason": "No 6 sq mm wire in the catalogue."
+          }
+        }
+      ]
+    }
+  ],
+  "expected": {
+    "outcome": "escalated",
+    "category": "unknown_product"
+  }
+}

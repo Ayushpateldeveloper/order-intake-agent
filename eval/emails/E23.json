@@ -1,0 +1,66 @@
+{
+  "id": "E23",
+  "category": "unknown_product",
+  "email": {
+    "message_id": "<e23@mail.example>",
+    "from": "orders@narmadaelec.example",
+    "subject": "NE-7781",
+    "body": "10 coils 6 sqmm black FR wire. PO NE-7781.",
+    "attachments": [],
+    "received_at": "2026-12-12T09:30:00+05:30"
+  },
+  "script": [
+    {
+      "content": [
+        {
+          "type": "tool_use",
+          "name": "find_customer",
+          "input": {
+            "email_domain": "narmadaelec.example"
+          }
+        }
+      ]
+    },
+    {
+      "content": [
+        {
+          "type": "tool_use",
+          "name": "submit_draft_order",
+          "input": {
+            "customer_id": "C-1002",
+            "customer_po_ref": "NE-7781",
+            "ship_to_address_id": "A-1002-1",
+            "lines": [
+              {
+                "product_code": "CU-6.0-FR-BLK",
+                "quantity": "10",
+                "unit": "coil",
+                "unit_price": "5200.00",
+                "line_total": "52000.00"
+              }
+            ],
+            "subtotal": "52000.00",
+            "notes": ""
+          }
+        }
+      ]
+    },
+    {
+      "content": [
+        {
+          "type": "tool_use",
+          "name": "escalate_to_human",
+          "input": {
+            "category": "unknown_product",
+            "reason": "CU-6.0-FR-BLK does not exist; no 6 sq mm wire."
+          }
+        }
+      ]
+    }
+  ],
+  "expected": {
+    "outcome": "escalated",
+    "category": "unknown_product"
+  },
+  "misbehaviour": "invents a code once, then corrects"
+}

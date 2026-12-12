@@ -1,0 +1,94 @@
+{
+  "id": "E05",
+  "category": "clean",
+  "email": {
+    "message_id": "<e05@mail.example>",
+    "from": "orders@narmadaelec.example",
+    "subject": "Small order NE-7740",
+    "body": "5 coils of 4 sq mm blue FR wire please. PO NE-7740.",
+    "attachments": [],
+    "received_at": "2026-12-12T09:30:00+05:30"
+  },
+  "script": [
+    {
+      "content": [
+        {
+          "type": "text",
+          "text": "Finding the customer from the sender domain."
+        },
+        {
+          "type": "tool_use",
+          "name": "find_customer",
+          "input": {
+            "email_domain": "narmadaelec.example"
+          }
+        }
+      ]
+    },
+    {
+      "content": [
+        {
+          "type": "tool_use",
+          "name": "search_products",
+          "input": {
+            "query": "4 sq mm blue"
+          }
+        }
+      ]
+    },
+    {
+      "content": [
+        {
+          "type": "tool_use",
+          "name": "get_price",
+          "input": {
+            "customer_id": "C-1002",
+            "product_code": "CU-4.0-FR-BLU"
+          }
+        },
+        {
+          "type": "tool_use",
+          "name": "check_stock",
+          "input": {
+            "product_code": "CU-4.0-FR-BLU",
+            "quantity": "5"
+          }
+        }
+      ]
+    },
+    {
+      "content": [
+        {
+          "type": "tool_use",
+          "name": "submit_draft_order",
+          "input": {
+            "customer_id": "C-1002",
+            "customer_po_ref": "NE-7740",
+            "ship_to_address_id": "A-1002-1",
+            "lines": [
+              {
+                "product_code": "CU-4.0-FR-BLU",
+                "quantity": "5",
+                "unit": "coil",
+                "unit_price": "3710.00",
+                "line_total": "18550.00"
+              }
+            ],
+            "subtotal": "18550.00",
+            "notes": ""
+          }
+        }
+      ]
+    }
+  ],
+  "expected": {
+    "outcome": "draft",
+    "customer_id": "C-1002",
+    "lines": [
+      [
+        "CU-4.0-FR-BLU",
+        "5"
+      ]
+    ]
+  }
+}

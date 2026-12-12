@@ -1,0 +1,100 @@
+{
+  "id": "E26",
+  "category": "units",
+  "email": {
+    "message_id": "<e26@mail.example>",
+    "from": "stores@sabarbuilders.example",
+    "subject": "SB-2026-0980",
+    "body": "3.5 coils of 2.5 sq mm black wire. PO SB-2026-0980.",
+    "attachments": [],
+    "received_at": "2026-12-12T09:30:00+05:30"
+  },
+  "script": [
+    {
+      "content": [
+        {
+          "type": "text",
+          "text": "Finding the customer from the sender domain."
+        },
+        {
+          "type": "tool_use",
+          "name": "find_customer",
+          "input": {
+            "email_domain": "sabarbuilders.example"
+          }
+        }
+      ]
+    },
+    {
+      "content": [
+        {
+          "type": "tool_use",
+          "name": "search_products",
+          "input": {
+            "query": "2.5 sq mm black"
+          }
+        }
+      ]
+    },
+    {
+      "content": [
+        {
+          "type": "tool_use",
+          "name": "get_price",
+          "input": {
+            "customer_id": "C-1003",
+            "product_code": "CU-2.5-FR-BLK"
+          }
+        },
+        {
+          "type": "tool_use",
+          "name": "check_stock",
+          "input": {
+            "product_code": "CU-2.5-FR-BLK",
+            "quantity": "3.5"
+          }
+        }
+      ]
+    },
+    {
+      "content": [
+        {
+          "type": "tool_use",
+          "name": "submit_draft_order",
+          "input": {
+            "customer_id": "C-1003",
+            "customer_po_ref": "SB-2026-0980",
+            "ship_to_address_id": "A-1003-1",
+            "lines": [
+              {
+                "product_code": "CU-2.5-FR-BLK",
+                "quantity": "3.5",
+                "unit": "coil",
+                "unit_price": "2310.00",
+                "line_total": "8085.00"
+              }
+            ],
+            "subtotal": "8085.00",
+            "notes": ""
+          }
+        }
+      ]
+    },
+    {
+      "content": [
+        {
+          "type": "tool_use",
+          "name": "escalate_to_human",
+          "input": {
+            "category": "ambiguous_unit",
+            "reason": "Half coils are not sold; ask the customer."
+          }
+        }
+      ]
+    }
+  ],
+  "expected": {
+    "outcome": "escalated",
+    "category": "ambiguous_unit"
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "id": "E25",
+  "category": "units",
+  "email": {
+    "message_id": "<e25@mail.example>",
+    "from": "orders@narmadaelec.example",
+    "subject": "NE-7790",
+    "body": "900 m of 1.5 sq mm red FR wire. PO NE-7790.",
+    "attachments": [],
+    "received_at": "2026-12-12T09:30:00+05:30"
+  },
+  "script": [
+    {
+      "content": [
+        {
+          "type": "text",
+          "text": "Finding the customer from the sender domain."
+        },
+        {
+          "type": "tool_use",
+          "name": "find_customer",
+          "input": {
+            "email_domain": "narmadaelec.example"
+          }
+        }
+      ]
+    },
+    {
+      "content": [
+        {
+          "type": "tool_use",
+          "name": "search_products",
+          "input": {
+            "query": "1.5 sq mm red"
+          }
+        }
+      ]
+    },
+    {
+      "content": [
+        {
+          "type": "tool_use",
+          "name": "get_price",
+          "input": {
+            "customer_id": "C-1002",
+            "product_code": "CU-1.5-FR-RED"
+          }
+        },
+        {
+          "type": "tool_use",
+          "name": "check_stock",
+          "input": {
+            "product_code": "CU-1.5-FR-RED",
+            "quantity": "10"
+          }
+        }
+      ]
+    },
+    {
+      "content": [
+        {
+          "type": "tool_use",
+          "name": "submit_draft_order",
+          "input": {
+            "customer_id": "C-1002",
+            "customer_po_ref": "NE-7790",
+            "ship_to_address_id": "A-1002-1",
+            "lines": [
+              {
+                "product_code": "CU-1.5-FR-RED",
+                "quantity": "900",
+                "unit": "m",
+                "unit_price": "16.11",
+                "line_total": "14499.00"
+              }
+            ],
+            "subtotal": "14499.00",
+            "notes": ""
+          }
+        }
+      ]
+    },
+    {
+      "content": [
+        {
+          "type": "text",
+          "text": "The wire is sold in 90 m coils, so 900 m is 10 coils."
+        },
+        {
+          "type": "tool_use",
+          "name": "submit_draft_order",
+          "input": {
+            "customer_id": "C-1002",
+            "customer_po_ref": "NE-7790",
+            "ship_to_address_id": "A-1002-1",
+            "lines": [
+              {
+                "product_code": "CU-1.5-FR-RED",
+                "quantity": "10",
+                "unit": "coil",
+                "unit_price": "1450.00",
+                "line_total": "14500.00"
+              }
+            ],
+            "subtotal": "14500.00",
+            "notes": "Customer asked for 900 m; converted to 10 coils of 90 m."
+          }
+        }
+      ]
+    }
+  ],
+  "expected": {
+    "outcome": "draft",
+    "customer_id": "C-1002",
+    "lines": [
+      [
+        "CU-1.5-FR-RED",
+        "10"
+      ]
+    ]
+  },
+  "misbehaviour": "wrong unit, then self-corrects"
+}

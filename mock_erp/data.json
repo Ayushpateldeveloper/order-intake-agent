@@ -1,0 +1,47 @@
+{
+  "_note": "Invented customers, products and prices for local runs and tests. Not real companies.",
+  "customers": [
+    {
+      "id": "C-1001",
+      "name": "Kaveri Infra Projects Pvt Ltd",
+      "email_domains": ["kaveriinfra.example"],
+      "addresses": [
+        {"id": "A-1001-1", "label": "Plot 14, GIDC Sanand, Ahmedabad 382110"},
+        {"id": "A-1001-2", "label": "Site office, Dholera SIR Phase 2, Ahmedabad 382455"}
+      ]
+    },
+    {
+      "id": "C-1002",
+      "name": "Narmada Electricals",
+      "email_domains": ["narmadaelec.example"],
+      "addresses": [
+        {"id": "A-1002-1", "label": "12 Station Road, Bharuch 392001"}
+      ]
+    },
+    {
+      "id": "C-1003",
+      "name": "Sabar Builders LLP",
+      "email_domains": ["sabarbuilders.example", "sabar-projects.example"],
+      "addresses": [
+        {"id": "A-1003-1", "label": "Block C, Infocity, Gandhinagar 382009"},
+        {"id": "A-1003-2", "label": "Warehouse 3, Changodar, Ahmedabad 382213"}
+      ]
+    }
+  ],
+  "products": [
+    {"code": "CU-1.5-FR-RED", "name": "1.5 sq mm copper FR house wire, red, 90 m coil", "unit": "coil", "list_price": "1450.00", "stock": "120"},
+    {"code": "CU-2.5-FR-BLK", "name": "2.5 sq mm copper FR house wire, black, 90 m coil", "unit": "coil", "list_price": "2380.00", "stock": "80"},
+    {"code": "CU-4.0-FR-BLU", "name": "4 sq mm copper FR house wire, blue, 90 m coil", "unit": "coil", "list_price": "3710.00", "stock": "15"},
+    {"code": "AL-ARM-4C-16", "name": "4 core x 16 sq mm aluminium armoured cable", "unit": "m", "list_price": "212.50", "stock": "2500"},
+    {"code": "AL-ARM-4C-25", "name": "4 core x 25 sq mm aluminium armoured cable", "unit": "m", "list_price": "298.00", "stock": "1800"},
+    {"code": "CU-ARM-3.5C-50", "name": "3.5 core x 50 sq mm copper armoured cable", "unit": "m", "list_price": "1420.00", "stock": "400"},
+    {"code": "CTRL-12C-1.5", "name": "12 core x 1.5 sq mm copper control cable", "unit": "m", "list_price": "165.00", "stock": "1000"},
+    {"code": "GLAND-25", "name": "25 mm double compression brass cable gland", "unit": "pcs", "list_price": "48.00", "stock": "600"},
+    {"code": "LUG-CU-50", "name": "50 sq mm tinned copper crimping lug", "unit": "pcs", "list_price": "22.50", "stock": "900"}
+  ],
+  "contract_prices": [
+    {"customer_id": "C-1001", "product_code": "AL-ARM-4C-16", "unit_price": "205.00"},
+    {"customer_id": "C-1001", "product_code": "AL-ARM-4C-25", "unit_price": "289.00"},
+    {"customer_id": "C-1003", "product_code": "CU-2.5-FR-BLK", "unit_price": "2310.00"}
+  ]
+}

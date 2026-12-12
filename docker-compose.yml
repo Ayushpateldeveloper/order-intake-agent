@@ -1,0 +1,43 @@
+# Local stack: API, worker, Postgres and the mock ERP.
+#   cp .env.example .env   (fill in ANTHROPIC_API_KEY, WEBHOOK_SECRET, ADMIN_TOKEN)
+#   docker compose up --build
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: intake
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-intake}
+      POSTGRES_DB: intake
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U intake"]
+      interval: 5s
+      retries: 10
+
+  mock-erp:
+    build: .
+    command: ["uvicorn", "mock_erp.app:app", "--host", "0.0.0.0", "--port", "8001"]
+    environment:
+      ERP_TOKEN: ${ERP_TOKEN:-dev-erp-token}
+    ports: ["8001:8001"]
+
+  api:
+    build: .
+    env_file: .env
+    depends_on:
+      postgres: {condition: service_healthy}
+      mock-erp: {condition: service_started}
+    ports: ["8000:8000"]
+
+  worker:
+    build: .
+    command: ["python", "-m", "app.worker"]
+    env_file: .env
+    depends_on:
+      postgres: {condition: service_healthy}
+      mock-erp: {condition: service_started}
+    deploy:
+      replicas: 2
+
+volumes:
+  pgdata:

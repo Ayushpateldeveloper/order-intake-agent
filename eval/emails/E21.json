@@ -1,0 +1,52 @@
+{
+  "id": "E21",
+  "category": "unknown_product",
+  "email": {
+    "message_id": "<e21@mail.example>",
+    "from": "stores@sabarbuilders.example",
+    "subject": "SB-2026-0970",
+    "body": "50 pcs LED panel lights 2x2. PO SB-2026-0970.",
+    "attachments": [],
+    "received_at": "2026-12-12T09:30:00+05:30"
+  },
+  "script": [
+    {
+      "content": [
+        {
+          "type": "tool_use",
+          "name": "find_customer",
+          "input": {
+            "email_domain": "sabarbuilders.example"
+          }
+        }
+      ]
+    },
+    {
+      "content": [
+        {
+          "type": "tool_use",
+          "name": "search_products",
+          "input": {
+            "query": "LED panel light"
+          }
+        }
+      ]
+    },
+    {
+      "content": [
+        {
+          "type": "tool_use",
+          "name": "escalate_to_human",
+          "input": {
+            "category": "unknown_product",
+            "reason": "LED panels are not a catalogue item."
+          }
+        }
+      ]
+    }
+  ],
+  "expected": {
+    "outcome": "escalated",
+    "category": "unknown_product"
+  }
+}

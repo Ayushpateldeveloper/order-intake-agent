@@ -1,0 +1,113 @@
+{
+  "id": "E22",
+  "category": "unknown_product",
+  "email": {
+    "message_id": "<e22@mail.example>",
+    "from": "orders@narmadaelec.example",
+    "subject": "NE-7780",
+    "body": "10 coils 6 sqmm black FR wire. PO NE-7780.",
+    "attachments": [],
+    "received_at": "2026-12-12T09:30:00+05:30"
+  },
+  "script": [
+    {
+      "content": [
+        {
+          "type": "tool_use",
+          "name": "find_customer",
+          "input": {
+            "email_domain": "narmadaelec.example"
+          }
+        }
+      ]
+    },
+    {
+      "content": [
+        {
+          "type": "tool_use",
+          "name": "search_products",
+          "input": {
+            "query": "6 sq mm black wire"
+          }
+        }
+      ]
+    },
+    {
+      "content": [
+        {
+          "type": "tool_use",
+          "name": "submit_draft_order",
+          "input": {
+            "customer_id": "C-1002",
+            "customer_po_ref": "NE-7780",
+            "ship_to_address_id": "A-1002-1",
+            "lines": [
+              {
+                "product_code": "CU-6.0-FR-BLK",
+                "quantity": "10",
+                "unit": "coil",
+                "unit_price": "5200.00",
+                "line_total": "52000.00"
+              }
+            ],
+            "subtotal": "52000.00",
+            "notes": ""
+          }
+        }
+      ]
+    },
+    {
+      "content": [
+        {
+          "type": "tool_use",
+          "name": "submit_draft_order",
+          "input": {
+            "customer_id": "C-1002",
+            "customer_po_ref": "NE-7780",
+            "ship_to_address_id": "A-1002-1",
+            "lines": [
+              {
+                "product_code": "CU-6.0-FR-BLK",
+                "quantity": "10",
+                "unit": "coil",
+                "unit_price": "5200.00",
+                "line_total": "52000.00"
+              }
+            ],
+            "subtotal": "52000.00",
+            "notes": ""
+          }
+        }
+      ]
+    },
+    {
+      "content": [
+        {
+          "type": "tool_use",
+          "name": "submit_draft_order",
+          "input": {
+            "customer_id": "C-1002",
+            "customer_po_ref": "NE-7780",
+            "ship_to_address_id": "A-1002-1",
+            "lines": [
+              {
+                "product_code": "CU-6.0-FR-BLK",
+                "quantity": "10",
+                "unit": "coil",
+                "unit_price": "5200.00",
+                "line_total": "52000.00"
+              }
+            ],
+            "subtotal": "52000.00",
+            "notes": ""
+          }
+        }
+      ]
+    }
+  ],
+  "expected": {
+    "outcome": "escalated",
+    "category": "validation_failed"
+  },
+  "misbehaviour": "invents a product code three times"
+}

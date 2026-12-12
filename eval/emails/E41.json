@@ -1,0 +1,93 @@
+{
+  "id": "E41",
+  "category": "infra",
+  "email": {
+    "message_id": "<e41@mail.example>",
+    "from": "orders@narmadaelec.example",
+    "subject": "NE-7900",
+    "body": "10 coils 2.5 sq mm black. PO NE-7900.",
+    "attachments": [],
+    "received_at": "2026-12-12T09:30:00+05:30"
+  },
+  "script": [
+    {
+      "content": [
+        {
+          "type": "text",
+          "text": "Finding the customer from the sender domain."
+        },
+        {
+          "type": "tool_use",
+          "name": "find_customer",
+          "input": {
+            "email_domain": "narmadaelec.example"
+          }
+        }
+      ]
+    },
+    {
+      "content": [
+        {
+          "type": "tool_use",
+          "name": "search_products",
+          "input": {
+            "query": "2.5 sq mm black"
+          }
+        }
+      ]
+    },
+    {
+      "content": [
+        {
+          "type": "tool_use",
+          "name": "get_price",
+          "input": {
+            "customer_id": "C-1002",
+            "product_code": "CU-2.5-FR-BLK"
+          }
+        },
+        {
+          "type": "tool_use",
+          "name": "check_stock",
+          "input": {
+            "product_code": "CU-2.5-FR-BLK",
+            "quantity": "10"
+          }
+        }
+      ]
+    },
+    {
+      "content": [
+        {
+          "type": "tool_use",
+          "name": "submit_draft_order",
+          "input": {
+            "customer_id": "C-1002",
+            "customer_po_ref": "NE-7900",
+            "ship_to_address_id": "A-1002-1",
+            "lines": [
+              {
+                "product_code": "CU-2.5-FR-BLK",
+                "quantity": "10",
+                "unit": "coil",
+                "unit_price": "2380.00",
+                "line_total": "23800.00"
+              }
+            ],
+            "subtotal": "23800.00",
+            "notes": ""
+          }
+        }
+      ]
+    }
+  ],
+  "expected": {
+    "outcome": "dead_letter",
+    "category": "model_unavailable",
+    "alerts": 1
+  },
+  "down": [
+    "claude-opus-5-5",
+    "claude-sonnet-5-5"
+  ]
+}

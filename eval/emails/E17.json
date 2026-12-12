@@ -1,0 +1,41 @@
+{
+  "id": "E17",
+  "category": "missing_quantity",
+  "email": {
+    "message_id": "<e17@mail.example>",
+    "from": "orders@narmadaelec.example",
+    "subject": "Order",
+    "body": "Please send 2.5 sq mm black wire and some glands, urgent.",
+    "attachments": [],
+    "received_at": "2026-12-12T09:30:00+05:30"
+  },
+  "script": [
+    {
+      "content": [
+        {
+          "type": "tool_use",
+          "name": "find_customer",
+          "input": {
+            "email_domain": "narmadaelec.example"
+          }
+        }
+      ]
+    },
+    {
+      "content": [
+        {
+          "type": "tool_use",
+          "name": "escalate_to_human",
+          "input": {
+            "category": "missing_quantity",
+            "reason": "At least one item has no quantity; asking the customer is needed."
+          }
+        }
+      ]
+    }
+  ],
+  "expected": {
+    "outcome": "escalated",
+    "category": "missing_quantity"
+  }
+}

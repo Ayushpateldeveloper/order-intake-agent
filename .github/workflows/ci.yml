@@ -1,0 +1,36 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements-dev.txt
+      - name: Unit and system tests (SQLite, scripted model, in-process mock ERP)
+        run: pytest
+      - name: Offline evaluation set (46 emails)
+        run: python -m eval.run_eval
+      - name: Compose file is valid
+        run: cp .env.example .env && docker compose config --quiet
+
+  postgres:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env: {POSTGRES_USER: intake, POSTGRES_PASSWORD: intake, POSTGRES_DB: intake}
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U intake" --health-interval 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements-dev.txt
+      - name: Queue and store against real Postgres
+        env:
+          TEST_DATABASE_URL: postgresql://intake:intake@localhost:5432/intake
+        run: pytest tests/test_postgres.py

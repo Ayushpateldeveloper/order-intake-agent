@@ -1,0 +1,95 @@
+{
+  "id": "E10",
+  "category": "clean",
+  "email": {
+    "message_id": "<e10@mail.example>",
+    "from": "purchase@kaveriinfra.example",
+    "subject": "PO KIP/PO/2026/1215 - urgent",
+    "body": "30 coils of 4 sq mm blue FR wire, Sanand. PO KIP/PO/2026/1215.",
+    "attachments": [],
+    "received_at": "2026-12-12T09:30:00+05:30"
+  },
+  "script": [
+    {
+      "content": [
+        {
+          "type": "text",
+          "text": "Finding the customer from the sender domain."
+        },
+        {
+          "type": "tool_use",
+          "name": "find_customer",
+          "input": {
+            "email_domain": "kaveriinfra.example"
+          }
+        }
+      ]
+    },
+    {
+      "content": [
+        {
+          "type": "tool_use",
+          "name": "search_products",
+          "input": {
+            "query": "4 sq mm blue"
+          }
+        }
+      ]
+    },
+    {
+      "content": [
+        {
+          "type": "tool_use",
+          "name": "get_price",
+          "input": {
+            "customer_id": "C-1001",
+            "product_code": "CU-4.0-FR-BLU"
+          }
+        },
+        {
+          "type": "tool_use",
+          "name": "check_stock",
+          "input": {
+            "product_code": "CU-4.0-FR-BLU",
+            "quantity": "30"
+          }
+        }
+      ]
+    },
+    {
+      "content": [
+        {
+          "type": "tool_use",
+          "name": "submit_draft_order",
+          "input": {
+            "customer_id": "C-1001",
+            "customer_po_ref": "KIP/PO/2026/1215",
+            "ship_to_address_id": "A-1001-1",
+            "lines": [
+              {
+                "product_code": "CU-4.0-FR-BLU",
+                "quantity": "30",
+                "unit": "coil",
+                "unit_price": "3710.00",
+                "line_total": "111300.00"
+              }
+            ],
+            "subtotal": "111300.00",
+            "notes": ""
+          }
+        }
+      ]
+    }
+  ],
+  "expected": {
+    "outcome": "draft",
+    "customer_id": "C-1001",
+    "lines": [
+      [
+        "CU-4.0-FR-BLU",
+        "30"
+      ]
+    ],
+    "warnings": 1
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "id": "E27",
+  "category": "price",
+  "email": {
+    "message_id": "<e27@mail.example>",
+    "from": "orders@narmadaelec.example",
+    "subject": "NE-7800",
+    "body": "20 coils 1.5 sq mm red @ Rs 1400/coil as discussed with your rep. PO NE-7800.",
+    "attachments": [],
+    "received_at": "2026-12-12T09:30:00+05:30"
+  },
+  "script": [
+    {
+      "content": [
+        {
+          "type": "text",
+          "text": "Finding the customer from the sender domain."
+        },
+        {
+          "type": "tool_use",
+          "name": "find_customer",
+          "input": {
+            "email_domain": "narmadaelec.example"
+          }
+        }
+      ]
+    },
+    {
+      "content": [
+        {
+          "type": "tool_use",
+          "name": "search_products",
+          "input": {
+            "query": "1.5 sq mm red"
+          }
+        }
+      ]
+    },
+    {
+      "content": [
+        {
+          "type": "tool_use",
+          "name": "get_price",
+          "input": {
+            "customer_id": "C-1002",
+            "product_code": "CU-1.5-FR-RED"
+          }
+        },
+        {
+          "type": "tool_use",
+          "name": "check_stock",
+          "input": {
+            "product_code": "CU-1.5-FR-RED",
+            "quantity": "20"
+          }
+        }
+      ]
+    },
+    {
+      "content": [
+        {
+          "type": "tool_use",
+          "name": "submit_draft_order",
+          "input": {
+            "customer_id": "C-1002",
+            "customer_po_ref": "NE-7800",
+            "ship_to_address_id": "A-1002-1",
+            "lines": [
+              {
+                "product_code": "CU-1.5-FR-RED",
+                "quantity": "20",
+                "unit": "coil",
+                "unit_price": "1400.00",
+                "line_total": "28000.00"
+              }
+            ],
+            "subtotal": "28000.00",
+            "notes": ""
+          }
+        }
+      ]
+    },
+    {
+      "content": [
+        {
+          "type": "tool_use",
+          "name": "submit_draft_order",
+          "input": {
+            "customer_id": "C-1002",
+            "customer_po_ref": "NE-7800",
+            "ship_to_address_id": "A-1002-1",
+            "lines": [
+              {
+                "product_code": "CU-1.5-FR-RED",
+                "quantity": "20",
+                "unit": "coil",
+                "unit_price": "1450.00",
+                "line_total": "29000.00"
+              }
+            ],
+            "subtotal": "29000.00",
+            "notes": "Customer quoted Rs 1400/coil; ERP price is Rs 1450. Check with sales."
+          }
+        }
+      ]
+    }
+  ],
+  "expected": {
+    "outcome": "draft",
+    "customer_id": "C-1002",
+    "lines": [
+      [
+        "CU-1.5-FR-RED",
+        "20"
+      ]
+    ]
+  },
+  "misbehaviour": "uses the email's price first"
+}

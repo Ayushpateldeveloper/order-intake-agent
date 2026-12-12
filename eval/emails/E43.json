@@ -1,0 +1,380 @@
+{
+  "id": "E43",
+  "category": "infra",
+  "email": {
+    "message_id": "<e43@mail.example>",
+    "from": "orders@narmadaelec.example",
+    "subject": "NE-7900",
+    "body": "10 coils 2.5 sq mm black. PO NE-7900.",
+    "attachments": [],
+    "received_at": "2026-12-12T09:30:00+05:30"
+  },
+  "script": [
+    {
+      "content": [
+        {
+          "type": "tool_use",
+          "name": "search_products",
+          "input": {
+            "query": "wire"
+          }
+        },
+        {
+          "type": "tool_use",
+          "name": "search_products",
+          "input": {
+            "query": "cable"
+          }
+        }
+      ]
+    },
+    {
+      "content": [
+        {
+          "type": "tool_use",
+          "name": "search_products",
+          "input": {
+            "query": "wire"
+          }
+        },
+        {
+          "type": "tool_use",
+          "name": "search_products",
+          "input": {
+            "query": "cable"
+          }
+        }
+      ]
+    },
+    {
+      "content": [
+        {
+          "type": "tool_use",
+          "name": "search_products",
+          "input": {
+            "query": "wire"
+          }
+        },
+        {
+          "type": "tool_use",
+          "name": "search_products",
+          "input": {
+            "query": "cable"
+          }
+        }
+      ]
+    },
+    {
+      "content": [
+        {
+          "type": "tool_use",
+          "name": "search_products",
+          "input": {
+            "query": "wire"
+          }
+        },
+        {
+          "type": "tool_use",
+          "name": "search_products",
+          "input": {
+            "query": "cable"
+          }
+        }
+      ]
+    },
+    {
+      "content": [
+        {
+          "type": "tool_use",
+          "name": "search_products",
+          "input": {
+            "query": "wire"
+          }
+        },
+        {
+          "type": "tool_use",
+          "name": "search_products",
+          "input": {
+            "query": "cable"
+          }
+        }
+      ]
+    },
+    {
+      "content": [
+        {
+          "type": "tool_use",
+          "name": "search_products",
+          "input": {
+            "query": "wire"
+          }
+        },
+        {
+          "type": "tool_use",
+          "name": "search_products",
+          "input": {
+            "query": "cable"
+          }
+        }
+      ]
+    },
+    {
+      "content": [
+        {
+          "type": "tool_use",
+          "name": "search_products",
+          "input": {
+            "query": "wire"
+          }
+        },
+        {
+          "type": "tool_use",
+          "name": "search_products",
+          "input": {
+            "query": "cable"
+          }
+        }
+      ]
+    },
+    {
+      "content": [
+        {
+          "type": "tool_use",
+          "name": "search_products",
+          "input": {
+            "query": "wire"
+          }
+        },
+        {
+          "type": "tool_use",
+          "name": "search_products",
+          "input": {
+            "query": "cable"
+          }
+        }
+      ]
+    },
+    {
+      "content": [
+        {
+          "type": "tool_use",
+          "name": "search_products",
+          "input": {
+            "query": "wire"
+          }
+        },
+        {
+          "type": "tool_use",
+          "name": "search_products",
+          "input": {
+            "query": "cable"
+          }
+        }
+      ]
+    },
+    {
+      "content": [
+        {
+          "type": "tool_use",
+          "name": "search_products",
+          "input": {
+            "query": "wire"
+          }
+        },
+        {
+          "type": "tool_use",
+          "name": "search_products",
+          "input": {
+            "query": "cable"
+          }
+        }
+      ]
+    },
+    {
+      "content": [
+        {
+          "type": "tool_use",
+          "name": "search_products",
+          "input": {
+            "query": "wire"
+          }
+        },
+        {
+          "type": "tool_use",
+          "name": "search_products",
+          "input": {
+            "query": "cable"
+          }
+        }
+      ]
+    },
+    {
+      "content": [
+        {
+          "type": "tool_use",
+          "name": "search_products",
+          "input": {
+            "query": "wire"
+          }
+        },
+        {
+          "type": "tool_use",
+          "name": "search_products",
+          "input": {
+            "query": "cable"
+          }
+        }
+      ]
+    },
+    {
+      "content": [
+        {
+          "type": "tool_use",
+          "name": "search_products",
+          "input": {
+            "query": "wire"
+          }
+        },
+        {
+          "type": "tool_use",
+          "name": "search_products",
+          "input": {
+            "query": "cable"
+          }
+        }
+      ]
+    },
+    {
+      "content": [
+        {
+          "type": "tool_use",
+          "name": "search_products",
+          "input": {
+            "query": "wire"
+          }
+        },
+        {
+          "type": "tool_use",
+          "name": "search_products",
+          "input": {
+            "query": "cable"
+          }
+        }
+      ]
+    },
+    {
+      "content": [
+        {
+          "type": "tool_use",
+          "name": "search_products",
+          "input": {
+            "query": "wire"
+          }
+        },
+        {
+          "type": "tool_use",
+          "name": "search_products",
+          "input": {
+            "query": "cable"
+          }
+        }
+      ]
+    },
+    {
+      "content": [
+        {
+          "type": "tool_use",
+          "name": "search_products",
+          "input": {
+            "query": "wire"
+          }
+        },
+        {
+          "type": "tool_use",
+          "name": "search_products",
+          "input": {
+            "query": "cable"
+          }
+        }
+      ]
+    },
+    {
+      "content": [
+        {
+          "type": "tool_use",
+          "name": "search_products",
+          "input": {
+            "query": "wire"
+          }
+        },
+        {
+          "type": "tool_use",
+          "name": "search_products",
+          "input": {
+            "query": "cable"
+          }
+        }
+      ]
+    },
+    {
+      "content": [
+        {
+          "type": "tool_use",
+          "name": "search_products",
+          "input": {
+            "query": "wire"
+          }
+        },
+        {
+          "type": "tool_use",
+          "name": "search_products",
+          "input": {
+            "query": "cable"
+          }
+        }
+      ]
+    },
+    {
+      "content": [
+        {
+          "type": "tool_use",
+          "name": "search_products",
+          "input": {
+            "query": "wire"
+          }
+        },
+        {
+          "type": "tool_use",
+          "name": "search_products",
+          "input": {
+            "query": "cable"
+          }
+        }
+      ]
+    },
+    {
+      "content": [
+        {
+          "type": "tool_use",
+          "name": "search_products",
+          "input": {
+            "query": "wire"
+          }
+        },
+        {
+          "type": "tool_use",
+          "name": "search_products",
+          "input": {
+            "query": "cable"
+          }
+        }
+      ]
+    }
+  ],
+  "expected": {
+    "outcome": "dead_letter",
+    "category": "budget_tool_calls",
+    "alerts": 1
+  },
+  "misbehaviour": "loops on one tool"
+}

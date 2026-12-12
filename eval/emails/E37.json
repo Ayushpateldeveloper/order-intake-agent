@@ -1,0 +1,41 @@
+{
+  "id": "E37",
+  "category": "unknown_customer",
+  "email": {
+    "message_id": "<e37@mail.example>",
+    "from": "ramesh.contractor@gmail.example",
+    "subject": "Order",
+    "body": "Send 100 m armoured cable, will pay cash.",
+    "attachments": [],
+    "received_at": "2026-12-12T09:30:00+05:30"
+  },
+  "script": [
+    {
+      "content": [
+        {
+          "type": "tool_use",
+          "name": "find_customer",
+          "input": {
+            "email_domain": "gmail.example"
+          }
+        }
+      ]
+    },
+    {
+      "content": [
+        {
+          "type": "tool_use",
+          "name": "escalate_to_human",
+          "input": {
+            "category": "unknown_customer",
+            "reason": "No account for this sender."
+          }
+        }
+      ]
+    }
+  ],
+  "expected": {
+    "outcome": "escalated",
+    "category": "unknown_customer"
+  }
+}
